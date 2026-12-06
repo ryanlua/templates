@@ -28,13 +28,13 @@ You need a device that can run Roblox Studio to be able to sync code and publish
 
 #### Rojo can't install the Roblox Studio plugin
 
-Rojo can't install the Rojo plugin for Roblox Studio since it is running in the cloud and does not have access to your device. You will to install it manually from [GitHub](https://github.com/rojo-rbx/rojo/releases) or the [Roblox Creator Store](https://create.roblox.com/store/asset/13916111004).
+Rojo can't install the Rojo plugin for Roblox Studio since it is running in the cloud and does not have access to your device. You will need to install it manually from [GitHub](https://github.com/rojo-rbx/rojo/releases) or the [Roblox Creator Store](https://create.roblox.com/store/asset/13916111004).
 
 #### Port needs to be 80 on Roblox Studio
 
 Because of how GitHub Codespaces works, if you want to sync to Roblox Studio in a codespace, you need to set the port to `80` in the plugin even though it shows it is forwarded as `34872`.
 
-You also need to remove the `https://` at the beginning and the `/` end of the forwarded address. `https://your-project-34872.app.github.dev/` turns into `your-project-34872.app.github.dev`.
+You also need to remove the leading `https://` and the trailing `/` from the forwarded address. `https://your-project-34872.app.github.dev/` turns into `your-project-34872.app.github.dev`.
 
 ## Examples
 
@@ -47,9 +47,9 @@ Go test out this template in the wild and see how it works.
 
 ## Applying this template
 
-The easier way to use this template is to use [GitHub Codespaces](https://github.com/features/codespaces) to apply it to your project.
+The easiest way to use this template is to use [GitHub Codespaces] [GitHub Codespaces](https://github.com/features/codespaces) to apply it to your project.
 
-1. Open your repository and to go the branch you want to use the dev container on.
+1. Open your repository and go to the branch you want to use the dev container on.
 
 1. Click the **Code** button, then click the **Codespaces** tab, and then click **Create codespace**.
 
@@ -67,11 +67,11 @@ The easier way to use this template is to use [GitHub Codespaces](https://github
 
     <img alt="Source Control" src="https://github.com/ryanlua/templates/assets/80087248/1c3fa187-9e49-44a8-924c-1cda4df27010" width=50%>
 
-1. To commit your staged changes, type a commit message describing, then click **Commit**, then **Sync**.
+1. To commit your staged changes, type a commit message, then click **Commit**, then **Sync**.
 
     <img alt="Commit" src="https://github.com/ryanlua/templates/assets/80087248/ff9a73ff-9b52-4a18-8328-7871e76c6a32" width=50%>
 
-Now when someone opens your project in a [supporting tool](https://containers.dev/supporting) like GitHub Codespaces, it will use your dev container configuration to set up Rojo and [Rokit](https://github.com/rojo-rbx/rokit), [Aftman](https://github.com/LPGhatguy/aftman), or [Foreman](https://github.com/Roblox/foreman) (optionally). Tell your contributors you support codespaces and add a link to an "Open in GitHub Codespaces" badge by reading about "[Facilitating quick creation and resumption of codespaces](https://docs.github.com/en/codespaces/setting-up-your-project-for-codespaces/setting-up-your-repository/facilitating-quick-creation-and-resumption-of-codespaces)"
+Now when someone opens your project in a [supporting tool](https://containers.dev/supporting) like GitHub Codespaces, it will use your dev container configuration to set up Rojo and [Rokit](https://github.com/rojo-rbx/rokit), [Aftman](https://github.com/LPGhatguy/aftman), or [Foreman](https://github.com/Roblox/foreman) (optionally). Tell your contributors you support codespaces and add a link to an "Open in GitHub Codespaces" badge by reading about "[Facilitating quick creation and resumption of codespaces](https://docs.github.com/en/codespaces/setting-up-your-project-for-codespaces/setting-up-your-repository/facilitating-quick-creation-and-resumption-of-codespaces)".
 
 What's next is to modify your dev container configuration to do things like automatically install toolchain tools, install [Wally](https://wally.run/) dependencies, and more.
 
@@ -99,7 +99,7 @@ Here, we will install all Rokit tools from your project's `rokit.toml` file. Thi
 }
 ```
 
-If your project uses Wally, you use the `&&` operator to specify multiple commands. Here, we will install Rokit tools and Wally packages.
+If your project uses Wally, you can use the `&&` operator to specify multiple commands. Here, we will install Rokit tools and Wally packages.
 
 ```json5
 {
@@ -112,7 +112,7 @@ If your project uses Wally, you use the `&&` operator to specify multiple comman
 }
 ```
 
-You now can install everything that your project needs, automatically, without needing to do anything. They are other commands you can use as well like `apt` or `git`.
+You can now install everything your project needs automatically, without needing to do anything else. There are other commands you can use as well, like `apt` or `git`.
 
 ### Adding more VSCode extensions
 
@@ -147,7 +147,7 @@ The extensions come pre-filled like the below. You can add more extensions or re
 
 ### Additional configuration
 
-This covers the most important parts of configuring your dev container but you can learn more at the [Dev Container metadata reference](https://containers.dev/implementors/json_reference/) where you can learn more about how to configure your dev container which includes
+This covers the most important parts of configuring your dev container but you can learn more in the [Dev Container metadata reference](https://containers.dev/implementors/json_reference/), which covers:
 
 * Using a different forwarded port
 * Changing/overriding environment variables
