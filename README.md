@@ -47,7 +47,7 @@ Go test out this template in the wild and see how it works.
 
 ## Applying this template
 
-The easiest way to use this template is to use [GitHub Codespaces] [GitHub Codespaces](https://github.com/features/codespaces) to apply it to your project.
+The easiest way to use this template is to use [GitHub Codespaces](https://github.com/features/codespaces) to apply it to your project.
 
 1. Open your repository and go to the branch you want to use the dev container on.
 
